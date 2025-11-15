@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Floating Hearts Love Page</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background-color: black !important;
+        font-family: Arial, sans-serif;
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -50px;
+        user-select: none;
+        cursor: pointer;
+        text-shadow: 0 0 10px #fff, 0 0 20px #ffccd5;
+        animation: pulse 1.5s infinite ease-in-out, sparkle 2s infinite linear;
+        touch-action: manipulation;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes sparkle {
+        0% { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #ffd6e8); }
+        50% { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px #ffb3d1); }
+        100% { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #ffd6e8); }
+    }
+
+    .message {
+        position: absolute;
+        color: #d6004c;
+        font-size: 22px;
+        opacity: 1;
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        pointer-events: none;
+        font-weight: bold;
+        text-shadow: none;
+        z-index: 1000;
+    }
+
+    @media (max-width: 600px) {
+        .heart {
+            font-size: 60px !important;
+        }
+    }
+
+    h1 {
+        position: fixed;
+        top: 10px;
+        width: 100%;
+        text-align: center;
+        color: #d6004c;
+        font-family: Arial;
+        font-size: 28px;
+        text-shadow: none;
+        z-index: 999;
+    }
+</style>
+</head>
+<body>
+<h1>MariAnna, click on the hearts</h1>
+
+<script>
+const loveMessages = [
+    "I love you!", "You are beautiful", "My heart is yours", "You mean everything to me",
+    "You're my sunshine", "I miss you", "Always thinking of you", "My love", "You're perfect",
+    "Your smile melts me", "Hugs & kisses", "You're my world", "Always yours", "Forever & always",
+    "You're magical", "You make life brighter", "You're my favorite person",
+    "I adore you", "You're amazing", "You are my happiness", "My heart beats for you", "You are my angel",
+    "You complete me", "You light up my life", "I cherish you", "You are my dream", "You are my joy",
+    "You make me smile", "Forever mine", "You are my everything", "My soul loves you", "You are my treasure"
+];
+
+const heartColors = ["#ff4d6d", "#ff99aa", "#ffb6c1", "#ffccf2", "#b3e6ff", "#a6ffb3"];
+
+function createHeart() {
+    if (document.querySelectorAll('.heart').length >= 10) return;
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.textContent = "❤";
+
+    const size = Math.random() * 80 + 80;
+    heart.style.fontSize = size + "px";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+
+    document.body.appendChild(heart);
+
+    let duration = Math.random() * 9000 + 11000;
+    if(window.innerWidth <= 600) duration *= 1.5;
+
+    const driftX = (Math.random() * 100) - 50;
+
+    const animation = heart.animate([
+        { transform: `translate(${driftX}px, 0px) rotate(0deg)` },
+        { transform: `translate(${driftX * 2}px, -${window.innerHeight + 200}px) rotate(${Math.random()*360}deg)` }
+    ], { duration: duration, easing: 'linear' });
+
+    animation.onfinish = () => heart.remove();
+
+    heart.addEventListener("click", () => {
+        const rect = heart.getBoundingClientRect();
+        const msg = document.createElement("div");
+        msg.classList.add("message");
+        msg.textContent = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+        msg.style.left = rect.left + window.scrollX + "px";
+        msg.style.top = rect.top + window.scrollY + "px";
+        msg.style.textShadow = 'none';
+        document.body.appendChild(msg);
+
+        requestAnimationFrame(() => {
+            msg.style.opacity = 0;
+            msg.style.transform = "translateY(-40px)";
+        });
+
+        setTimeout(() => msg.remove(), 1300);
+        heart.remove();
+    });
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
